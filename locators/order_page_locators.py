@@ -1,6 +1,6 @@
 from selenium.webdriver.common.by import By
 
-class Locators:
+class OrderLocators:
     NAME_ORDER_INPUT = [By.CSS_SELECTOR, 'input[placeholder="* Имя"]']
     SURNAME_ORDER_INPUT = [By.CSS_SELECTOR, 'input[placeholder="* Фамилия"]']
     ADDRESS_ORDER_INPUT = [By.CSS_SELECTOR, 'input[placeholder="* Адрес: куда привезти заказ"]']
@@ -19,5 +19,4 @@ class Locators:
     YES_ORDER_BUTTON = [By.XPATH, '//button[text()="Да"]']
     SUCCESS_ORDER_MESSAGE = [By.CLASS_NAME, 'Order_ModalHeader__3FDaJ']
     ORDER_STATUS_BUTTON = [By.XPATH, '//button[text()="Посмотреть статус"]']
-    LOGO_SAMOKAT = [By.CSS_SELECTOR, 'img[alt="Scooter"]']
-    LOGO_YANDEX = [By.CSS_SELECTOR, 'img[alt="Yandex"]']
+    

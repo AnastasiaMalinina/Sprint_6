@@ -1,68 +1,91 @@
-from selenium.webdriver.support import expected_conditions
-from selenium.webdriver.support.wait import WebDriverWait
+import allure
 
-from locators.order_page_locators import Locators
+from page_objects.base_page_objects import BasePageSamokat
+from data.urls import HOME_PAGE_URL, ORDER_PAGE_URL
 
-class OrderPageSamokat:
+from locators.order_page_locators import OrderLocators
+
+class OrderPageSamokat(BasePageSamokat):
+    
     def __init__(self, driver):
-        self.driver = driver
+        super().__init__(driver)
 
+    @allure.step('Открытие страницы оформления заказа')
+    def open_order_page(self):
+        self.open_url(ORDER_PAGE_URL)
+
+    @allure.step('Ввод имени')
     def set_name_order(self, name):
-        self.driver.find_element(*Locators.NAME_ORDER_INPUT).send_keys(name)
+        self.send_keys_to_element(OrderLocators.NAME_ORDER_INPUT, name)
 
+    @allure.step('Ввод фамилии')
     def set_surname_order(self, surname):
-        self.driver.find_element(*Locators.SURNAME_ORDER_INPUT).send_keys(surname)
+        self.send_keys_to_element(OrderLocators.SURNAME_ORDER_INPUT, surname)
 
+    @allure.step('Ввод адреса')
     def set_address_order(self, address):
-        self.driver.find_element(*Locators.ADDRESS_ORDER_INPUT).send_keys(address)
+        self.send_keys_to_element(OrderLocators.ADDRESS_ORDER_INPUT, address)
 
+    @allure.step('Выбор станции метро')
     def set_station_order(self):
-        WebDriverWait(self.driver, 5).until(expected_conditions.element_to_be_clickable(Locators.METRO_ORDER_PLACEHOLDER)).click()
-        WebDriverWait(self.driver, 5).until(expected_conditions.element_to_be_clickable(Locators.STATION_ORDER_DROPDOWN)).click()
-        
+        self.click_when_clickable(OrderLocators.METRO_ORDER_PLACEHOLDER)
+        self.click_when_clickable(OrderLocators.STATION_ORDER_DROPDOWN)
+
+    @allure.step('Ввод номера телефона')
     def set_telephone_number(self, phone):
-        self.driver.find_element(*Locators.PHONE_ORDER_INPUT).send_keys(phone)
+        self.send_keys_to_element(OrderLocators.PHONE_ORDER_INPUT, phone)
 
+    @allure.step('Нажатие кнопки «Далее»')
     def click_next_button(self):
-        self.driver.find_element(*Locators.NEXT_ORDER_BUTTON).click()
+        self.click_when_clickable(OrderLocators.NEXT_ORDER_BUTTON)
 
+    @allure.step('Выбор даты доставки')
     def set_date_order(self):
-        self.driver.find_element(*Locators.DATE_ORDER_TITLE).click()
-        self.driver.find_element(*Locators.DATE_ORDER_DATEPICKER).click()
+        self.click_element(OrderLocators.DATE_ORDER_TITLE)
+        self.click_element(OrderLocators.DATE_ORDER_DATEPICKER)
 
+    @allure.step('Выбор срока аренды')
     def set_rent_period(self):
-        self.driver.find_element(*Locators.RENT_PERIOD_ORDER_TITLE).click()
-        self.driver.find_element(*Locators.RENT_PERIOD_DROPDOWN).click()
+        self.click_element(OrderLocators.RENT_PERIOD_ORDER_TITLE)
+        self.click_element(OrderLocators.RENT_PERIOD_DROPDOWN)
 
+    @allure.step('Выбор цвета самоката')
     def set_colour(self):
-        self.driver.find_element(*Locators.COLOUR_ORDER_CHECKBOX).click()
+        self.click_element(OrderLocators.COLOUR_ORDER_CHECKBOX)
 
+    @allure.step('Ввод комментария курьеру')
     def set_comment(self, comment):
-        self.driver.find_element(*Locators.COMMENT_ORDER_INPUT).send_keys(comment)
+        self.send_keys_to_element(OrderLocators.COMMENT_ORDER_INPUT, comment)
 
+    @allure.step('Нажатие кнопки «Заказать»')
     def click_order_button_to_finish(self):
-        button = WebDriverWait(self.driver, 10).until(expected_conditions.element_to_be_clickable(Locators.ORDER_BUTTON))
-        button.click()
+        self.click_when_clickable(OrderLocators.ORDER_BUTTON)
 
+    @allure.step('Подтверждение заказа')
     def click_to_confirm_order(self):
-        WebDriverWait(self.driver, 5).until(expected_conditions.element_to_be_clickable(Locators.YES_ORDER_BUTTON)).click()
+        self.click_when_clickable(OrderLocators.YES_ORDER_BUTTON)
 
-    def create_order(self, name, surname, address, phone, comment):
-        self.set_name_order(name)
-        self.set_surname_order(surname)
-        self.set_address_order(address)
+    @allure.step('Оформление заказа')
+    def create_order(self, order_data):
+        self.set_name_order(order_data['name'])
+        self.set_surname_order(order_data['surname'])
+        self.set_address_order(order_data['address'])
         self.set_station_order()
-        self.set_telephone_number(phone)
+        self.set_telephone_number(order_data['phone'])
         self.click_next_button()
         self.set_date_order()
         self.set_rent_period()
         self.set_colour()
-        self.set_comment(comment)
+        self.set_comment(order_data['comment'])
         self.click_order_button_to_finish()
         self.click_to_confirm_order()
 
-    def click_samokat_logo(self):
-        self.driver.find_element(*Locators.LOGO_SAMOKAT).click()
+    @allure.step('Проверка отображения сообщения об успешном заказе')
+    def is_success_order_message_visible(self):
+        return self.wait_for_element_visible(OrderLocators.SUCCESS_ORDER_MESSAGE)
 
-    def click_yandex_logo(self):
-        self.driver.find_element(*Locators.LOGO_YANDEX).click()
+    @allure.step('Нажатие кнопки «Посмотреть статус»')
+    def click_order_status_button(self):
+        self.click_when_clickable(OrderLocators.ORDER_STATUS_BUTTON)
+
+    
