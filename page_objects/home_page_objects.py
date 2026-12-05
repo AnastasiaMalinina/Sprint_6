@@ -3,7 +3,7 @@ import allure
 from selenium.webdriver.common.by import By
 
 from locators.home_page_locators import HomeLocators
-from locators.base_page_locators import BaseLocators
+from locators.header_locators import HeaderLocators
 from page_objects.base_page_objects import BasePageSamokat
 
 class HomePageSamokat(BasePageSamokat):
@@ -30,7 +30,7 @@ class HomePageSamokat(BasePageSamokat):
     @allure.step('Нажатие на кнопку заказа на главной странице')
     def click_order_button_to_start(self, entry_point):
         if entry_point == 'top':
-            order_button = BaseLocators.TOP_ORDER_BUTTON
+            order_button = HeaderLocators.TOP_ORDER_BUTTON
         elif entry_point == 'down':
             self.scroll_to_position(0.6)
             order_button = HomeLocators.DOWN_ORDER_BUTTON
